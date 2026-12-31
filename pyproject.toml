@@ -1,0 +1,29 @@
+[project]
+name = "python-project-template"
+version = "0.2.0"
+description = "A repo to be used as the basis for future python projects to reduce setup of common requirements"
+authors = [
+    {name = "will-gaines"}
+]
+license = {text = "Apache 2.0"}
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.14.10,<0.15.0)",
+    "pytest (>=9.0.2,<10.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)"
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "."
+]
+addopts = "--cov=src --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = [
+    "src/**/__init__.py"
+]

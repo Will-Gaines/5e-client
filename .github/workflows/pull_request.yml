@@ -1,0 +1,57 @@
+name: Pull Request - Test and Validate
+
+env:
+  MISE_VERSION: 2026.10.8
+
+permissions:
+  contents: read # access to check out code and install dependencies
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Install mise-en-place
+        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+        with:
+          cache: true
+          install: true
+          version: ${{ env.MISE_VERSION }}
+
+      - name: Get Python Version
+        id: get-python-version
+        shell: bash
+        run: |
+          PYTHON_VERSION=$(python --version | cut -d' ' -f2)
+          echo "python-version=$PYTHON_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Restore Python Venv Cache
+        id: restore-venv-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .venv
+          key: venv-${{ steps.get-python-version.outputs.python-version }}-${{ hashFiles(uv.lock) }}
+
+      - name: Install Python Dependencies
+        if: steps.restore-venv-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          mise run sync
+
+      - name: Save Python Venv Cache
+        if: inputs.sync_command && steps.restore-venv-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .venv/
+          key: venv-${{ steps.get-python-version.outputs.python-version }}-${{ hashFiles(uv.lock) }}
+
+      - name: Run test suite and report coverage
+        run: mise run unit-test
