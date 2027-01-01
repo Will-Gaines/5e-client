@@ -4,8 +4,8 @@ import typing as t
 import requests
 from pydantic import BaseModel
 
-from src.api import types
-from src.api.groups.spells import SpellsGroup
+from dnd_api.api import types
+from dnd_api.api.groups.spells import SpellsGroup
 
 
 T = t.TypeVar("T", bound=BaseModel)

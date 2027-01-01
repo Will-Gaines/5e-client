@@ -5,11 +5,11 @@ from importlib import metadata
 
 import typer
 
-from src.cli.groups import spells
+from dnd_api.cli.groups import spells
 
 app = typer.Typer(
-    name="grid",
-    help="Command line interface for the Grid API.",
+    name="dnd_api",
+    help="Command line interface for the DnD 5e API.",
     no_args_is_help=True,
     pretty_exceptions_enable=False,
 )
@@ -55,8 +55,12 @@ def main(
         verbose (bool): Enable verbose logging.
     """
     if verbose:
-        logging.basicConfig(
-            level=logging.DEBUG,
-            format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-            stream=sys.stderr,
-        )
+        log_level = logging.DEBUG
+    else:
+        log_level = logging.INFO
+
+    logging.basicConfig(
+        level=log_level,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        stream=sys.stderr,
+    )

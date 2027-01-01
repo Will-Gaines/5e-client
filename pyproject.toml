@@ -22,6 +22,16 @@ dev = [
     "pre-commit>=4.7.0",
 ]
 
+[build-system]
+requires = ["hatchling>=1.31.0"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+dnd-api = "dnd_api.cli.app:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dnd_api"]
+
 [tool.pytest.ini_options]
 pythonpath = [
   "."

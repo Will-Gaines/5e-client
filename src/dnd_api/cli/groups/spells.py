@@ -1,9 +1,9 @@
 import typer
 
-from src.api.types import Editions
-from src.api.client import DnDApiClient
-from cli.types import OutputFormat, OutputFormatOption
-from cli.output import spinner, print_output
+from dnd_api.api.types import Editions
+from dnd_api.api.client import DnDApiClient
+from dnd_api.cli.types import OutputFormat, OutputFormatOption
+from dnd_api.cli.output import spinner, print_output
 
 app = typer.Typer(
     name="spells",

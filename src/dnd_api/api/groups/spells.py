@@ -4,9 +4,9 @@ import logging
 import typing as t
 
 if t.TYPE_CHECKING:
-    from src.api.client import DnDApiClient
+    from dnd_api.api.client import DnDApiClient
 
-from src.api.models import SpellResponse, ListResponse
+from dnd_api.api.models import SpellResponse, ListResponse
 
 logger = logging.getLogger(__file__)
 

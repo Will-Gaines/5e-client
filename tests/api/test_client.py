@@ -1,4 +1,4 @@
-from src.api import client
+from src.dnd_api.api import client
 from unittest.mock import MagicMock, patch
 
 import requests
@@ -15,7 +15,7 @@ class MockResponseModel(BaseModel):
 def mock_api_groups():
     """Mock all group classes to be passed to the client"""
     with (
-        patch("src.api.client.SpellsGroup") as mock_spells,
+        patch("src.dnd_api.api.client.SpellsGroup") as mock_spells,
     ):
         yield {
             "spells": mock_spells,
@@ -73,13 +73,13 @@ def test__add_query_params():
 
 
 def test__client__initialises_groups():
-    with patch("src.api.client.SpellsGroup") as spell_mock:
+    with patch("src.dnd_api.api.client.SpellsGroup") as spell_mock:
         client_ = client.DnDApiClient()
         spell_mock.assert_called_once_with(client_)
 
 
 def test__request__calls_correct_url(dnd_client):
-    with patch("src.api.client.requests.request") as mock_request:
+    with patch("src.dnd_api.api.client.requests.request") as mock_request:
         mock_response = MagicMock()
         mock_response.json.return_value = {"data": "test"}
         mock_request.return_value = mock_response
@@ -93,7 +93,7 @@ def test__request__calls_correct_url(dnd_client):
 
 
 def test__request__passes_kwargs_to_requests(dnd_client):
-    with patch("src.api.client.requests.request") as mock_request:
+    with patch("src.dnd_api.api.client.requests.request") as mock_request:
         mock_response = MagicMock()
         mock_response.json.return_value = {"data": "test"}
         mock_request.return_value = mock_response
@@ -109,7 +109,7 @@ def test__request__passes_kwargs_to_requests(dnd_client):
 
 
 def test__request__constructs_query_path(dnd_client):
-    with patch("src.api.client.requests.request") as mock_request:
+    with patch("src.dnd_api.api.client.requests.request") as mock_request:
         mock_response = MagicMock()
         mock_response.json.return_value = {"data": "test"}
         mock_request.return_value = mock_response
@@ -123,7 +123,7 @@ def test__request__constructs_query_path(dnd_client):
 
 
 def test__request__raises_http_error_with_json_detail(dnd_client):
-    with patch("src.api.client.requests.request") as mock_request:
+    with patch("src.dnd_api.api.client.requests.request") as mock_request:
         mock_response = MagicMock()
         mock_response.raise_for_status.side_effect = requests.HTTPError("404 Not Found")
         mock_response.json.return_value = {"error": "Resource not found"}
@@ -134,7 +134,7 @@ def test__request__raises_http_error_with_json_detail(dnd_client):
 
 
 def test__request__returns_validated_model(dnd_client):
-    with patch("src.api.client.requests.request") as mock_request:
+    with patch("src.dnd_api.api.client.requests.request") as mock_request:
         mock_response = MagicMock()
         mock_response.json.return_value = {"message": "success", "status": 200}
         mock_request.return_value = mock_response

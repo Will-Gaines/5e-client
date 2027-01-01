@@ -3,8 +3,8 @@ from datetime import datetime as dt
 
 import pytest
 
-from src.api.groups import spells
-from src.api import models
+from dnd_api.api.groups import spells
+from dnd_api.api import models
 
 
 @pytest.fixture

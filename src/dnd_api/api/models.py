@@ -3,7 +3,8 @@ import typing as t
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
-from src.api import types, constants
+from dnd_api.api import constants
+from dnd_api.api import types
 
 
 class GeneralResponse(BaseModel):
@@ -68,19 +69,26 @@ class SpellResponse(GeneralResponse):
 
     ConfigDict(extra="forbid")
 
-    desc: list[str]
-    higher_level: list[str]
+    desc: str
+    higher_level: str
     range: str
-    components: list[types.Components]
-    material: str
+    components: t.Optional[list[types.Components]] = None
+    material: t.Optional[str] = None
     ritual: bool
     duration: str
     concentration: bool
     casting_time: str
     level: int
-    damage: list[DamageType]
-    dc: DifficultyCheck
-    area_of_effect: AreaOfEffect
+    damage: t.Optional[list[DamageType]] = None
+    dc: t.Optional[DifficultyCheck] = None
+    area_of_effect: t.Optional[AreaOfEffect] = None
     school: ApiReference
     classes: list[ApiReference]
     subclasses: list[ApiReference]
+
+    @field_validator("desc", "higher_level", mode="before")
+    @classmethod
+    def simplify_string(cls, value: t.Any) -> t.Any:
+        if isinstance(value, list):
+            return " ".join(value).strip()
+        return value

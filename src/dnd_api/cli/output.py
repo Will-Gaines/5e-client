@@ -10,7 +10,7 @@ from rich.json import JSON
 from rich.syntax import Syntax
 from rich.table import Table
 
-from src.cli.types import OutputFormat
+from dnd_api.cli.types import OutputFormat
 
 console = Console()
 err_console = Console(stderr=True)
