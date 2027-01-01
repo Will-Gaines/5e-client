@@ -32,7 +32,7 @@ def list_all(
     output: OutputFormatOption = OutputFormat.table,
 ) -> None:
     """
-    List all registered processes.
+    List all available spells based on the edition, level and school provided
 
     Args:
         edition: Editions version
@@ -51,6 +51,14 @@ def get_spell(
     edition: Editions = "2014",
     output: OutputFormatOption = OutputFormat.table,
 ):
+    """
+    Get a spell by a particular name.
+
+    Args:
+        spell_name: The name of the spell to retrieve
+        edition: Rules edition to be reference (2014 or 2024. Defaults to 2014)
+        output: Output format (json, table or yaml. Defaults to table)
+    """
     with spinner("Listing processes..."):
         client = _get_client(edition)
         result = client.spells.get(spell_name=spell_name)
