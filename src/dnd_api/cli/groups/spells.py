@@ -50,7 +50,7 @@ def list_all(
         client = _get_client(edition)
         result = client.spells.get(
             level=level,
-            school=school,
+            school=school.value if school else None,
         )
 
     print_output(result, output)
