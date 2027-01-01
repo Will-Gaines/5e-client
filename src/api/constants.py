@@ -1,0 +1,1 @@
+DAMAGE_DICE_PATTERN = r"^\d+d[4,6,8,10,12]"
