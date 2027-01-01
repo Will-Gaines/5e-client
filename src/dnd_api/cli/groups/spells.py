@@ -2,7 +2,12 @@ import typer
 
 from dnd_api.api.types import Editions
 from dnd_api.api.client import DnDApiClient
-from dnd_api.cli.types import OutputFormat, OutputFormatOption
+from dnd_api.cli.types import (
+    OutputFormat,
+    OutputFormatOption,
+    LevelOption,
+    SchoolOption,
+)
 from dnd_api.cli.output import spinner, print_output
 
 app = typer.Typer(
@@ -25,10 +30,11 @@ def _get_client(edition: Editions = "2014") -> DnDApiClient:
     return DnDApiClient(edition=edition)
 
 
-# TODO: Add parameter inputs and start building out typer args in `types`
 @app.command("list")
 def list_all(
     edition: Editions = "2014",
+    level: LevelOption = None,
+    school: SchoolOption = None,
     output: OutputFormatOption = OutputFormat.table,
 ) -> None:
     """
@@ -36,11 +42,16 @@ def list_all(
 
     Args:
         edition: Editions version
+        level: A spell level to filter results by
+        school: A spell school to filter results by
         output (OutputFormat): Output format.
     """
     with spinner("Listing processes..."):
         client = _get_client(edition)
-        result = client.spells.get()
+        result = client.spells.get(
+            level=level,
+            school=school,
+        )
 
     print_output(result, output)
 

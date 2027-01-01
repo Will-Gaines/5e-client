@@ -17,11 +17,37 @@ class OutputFormat(str, Enum):
         return self.value
 
 
+class SpellSchool(str, Enum):
+    """Spell school options."""
+
+    abjuration = "abjuration"
+    conjuration = "conjuration"
+    divination = "divination"
+    enchantment = "enchantment"
+    evocation = "evocation"
+    illusion = "illusion"
+    necromancy = "necromancy"
+    transmutation = "transmutation"
+
+
 OutputFormatOption = t.Annotated[
     OutputFormat,
     typer.Option(
         "--output",
         "-o",
         help="Output format.",
+    ),
+]
+
+LevelOption = t.Annotated[
+    int | None, typer.Option("--level", "-l", help="Spell level", ge=0, le=9)
+]
+
+SchoolOption = t.Annotated[
+    SpellSchool,
+    typer.Option(
+        "--school",
+        "-s",
+        help="Spell school",
     ),
 ]
