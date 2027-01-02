@@ -1,6 +1,6 @@
 [project]
 name = "5e-client"
-version = "0.2.0"
+version = "1.0.0"
 description = "A repo to be used as the basis for future python projects to reduce setup of common requirements"
 authors = [
     {name = "will-gaines"}
