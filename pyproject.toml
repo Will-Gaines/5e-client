@@ -1,5 +1,5 @@
 [project]
-name = "python-project-template"
+name = "5e-client"
 version = "0.2.0"
 description = "A repo to be used as the basis for future python projects to reduce setup of common requirements"
 authors = [
@@ -8,14 +8,29 @@ authors = [
 license = {text = "Apache 2.0"}
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+    "requests>=2.34.2",
+    "typer>=0.35.0",
+]
 
 [dependency-groups]
 dev = [
     "ruff (>=0.14.10,<0.15.0)",
-    "pytest (>=9.0.2,<10.0.0)",
-    "pytest-cov (>=7.0.0,<8.0.0)"
+    "pytest>=9.0.2,<10.0.0",
+    "pytest-cov (>=7.0.0,<8.0.0)",
+    "pre-commit>=4.7.0",
 ]
+
+[build-system]
+requires = ["hatchling>=1.31.0"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+dnd-api = "dnd_api.cli.app:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dnd_api"]
 
 [tool.pytest.ini_options]
 pythonpath = [

@@ -39,6 +39,9 @@ run = [
     {% set config = ".pre-commit-config.yaml" %}
     {% if git is dir and config is file%}
     pre-commit install{% endif %}
+    """,
+    """
+    mise lock --platform linux-x64, macos-arm64
     """
 ]
 

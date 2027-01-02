@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
-          key: venv-${{ steps.get-python-version.outputs.python-version }}-${{ hashFiles(uv.lock) }}
+          key: venv-${{ steps.get-python-version.outputs.python-version }}-${{ hashFiles('uv.lock') }}
 
       - name: Install Python Dependencies
         if: steps.restore-venv-cache.outputs.cache-hit != 'true'
@@ -51,7 +51,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv/
-          key: venv-${{ steps.get-python-version.outputs.python-version }}-${{ hashFiles(uv.lock) }}
+          key: venv-${{ steps.get-python-version.outputs.python-version }}-${{ hashFiles('uv.lock') }}
 
       - name: Run test suite and report coverage
         run: mise run unit-test
