@@ -69,7 +69,7 @@ class SpellResponse(GeneralResponse):
 
     ConfigDict(extra="forbid")
 
-    desc: str
+    desc: t.Optional[str] = None
     higher_level: str
     range: str
     components: t.Optional[list[types.Components]] = None
@@ -79,7 +79,7 @@ class SpellResponse(GeneralResponse):
     concentration: bool
     casting_time: str
     level: int
-    damage: t.Optional[list[DamageType]] = None
+    damage: t.Optional[DamageType] = None
     dc: t.Optional[DifficultyCheck] = None
     area_of_effect: t.Optional[AreaOfEffect] = None
     school: ApiReference
@@ -91,4 +91,12 @@ class SpellResponse(GeneralResponse):
     def simplify_string(cls, value: t.Any) -> t.Any:
         if isinstance(value, list):
             return " ".join(value).strip()
+        return value
+
+    @field_validator("damage", mode="before")
+    @classmethod
+    def unnest_list(cls, value: t.Any) -> t.Any:
+        """Unpack single-item lists for consistency between editions"""
+        if isinstance(value, list) and len(value) == 1:
+            return value[0]
         return value
